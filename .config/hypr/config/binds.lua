@@ -41,9 +41,6 @@ hl.bind(mainMod .. " + SHIFT + H",                    hl.dsp.window.move({ direc
 hl.bind(mainMod .. " + SHIFT + J",                    hl.dsp.window.move({ direction = "d" }))
 hl.bind(mainMod .. " + SHIFT + K",                    hl.dsp.window.move({ direction = "u" }))
 hl.bind(mainMod .. " + SHIFT + L",                    hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(1),     hl.dsp.window.move({ monitor = MONITOR1 }))
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(2),     hl.dsp.window.move({ monitor = MONITOR2 }))
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(3),     hl.dsp.window.move({ monitor = MONITOR3 }))
 hl.bind(mainMod .. " + SHIFT + mouse_up",             hl.dsp.window.move({ monitor   = "-1" }))
 hl.bind(mainMod .. " + SHIFT + mouse_down",           hl.dsp.window.move({ monitor   = "+1" }))
 hl.bind(mainMod .. " + CONTROL + SHIFT + Right",      hl.dsp.window.move({ workspace = "m+1" }))
@@ -146,16 +143,17 @@ hl.bind(mainMod .. " + CONTROL + " .. digitCode(1), hl.dsp.focus({ monitor = MON
 hl.bind(mainMod .. " + CONTROL + " .. digitCode(2), hl.dsp.focus({ monitor = MONITOR2 }))
 hl.bind(mainMod .. " + CONTROL + " .. digitCode(3), hl.dsp.focus({ monitor = MONITOR3 }))
 
--- Focus on workspace number
--- Absolute
+-- Focus on workspace number with Alt
 for i = 1, NUM_WPM do
     local key = i % 10
     hl.bind(mainMod .. " + ALT + " .. digitCode(key), hl.dsp.focus({ workspace = i }))
 end
--- Relative
-for i = 1, NUM_WPM do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. digitCode(key), hl.dsp.focus({ workspace = "m~" .. i }))
+
+-- Select a numbered workspace or move the focused window to it (0 selects 10).
+for workspace = 1, 10 do
+    local key = digitCode(workspace % 10)
+    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = workspace }))
+    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = workspace }))
 end
 
 -- Move to adjacent workspaces and next empty on a given monitor

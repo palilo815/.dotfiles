@@ -6,6 +6,7 @@ hl.config({
         accel_profile = "flat",
         follow_mouse = 2,
         float_switch_override_focus = 0,
+        kb_options = "ctrl:nocaps",
     },
     -- Uncomment the section below to enable software cursors; this can help with cursor display or behavior issues
     -- cursor = {
