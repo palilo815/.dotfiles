@@ -3,7 +3,7 @@
 hl.config({
     input = {
         -- sensitivity = -0.25,
-        accel_profile = "flat",
+        accel_profile = "adaptive",
         follow_mouse = 2,
         float_switch_override_focus = 0,
         kb_options = "ctrl:nocaps",
